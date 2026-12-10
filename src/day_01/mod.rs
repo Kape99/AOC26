@@ -3,11 +3,18 @@ use crate::hello;
 use std::collections::HashMap;
 
 pub fn execute_base() {
-    let contents = hello::read_file("src/day_01/test_input.txt");
+    let contents = hello::read_file("src/day_01/input_1.txt");
 
+    let ranked = rank_by_count(&contents);
     for (number, count) in rank_by_count(&contents) {
         println!("{number}: {count}");
     }
+
+    let mut result = 1;
+    for (key, _) in ranked.iter().take(3) {
+        result *= key;
+    }
+    println!("\nThe result is:\n{result}")
 }
 
 /// Count how often each number appears, sorted by count (highest first).
