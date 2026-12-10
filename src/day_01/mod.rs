@@ -14,7 +14,14 @@ pub fn execute_base() {
     for (key, _) in ranked.iter().take(3) {
         result *= key;
     }
-    println!("\nThe result is:\n{result}")
+    println!("\nThe result for part one is:\n{result}");
+
+    let mut result = 1;
+    for (key, _) in ranked.iter().rev().take(3) {
+        result *= key;
+    }
+
+    println!("\nThe result for part 2 is:\n{result}");
 }
 
 /// Count how often each number appears, sorted by count (highest first).
