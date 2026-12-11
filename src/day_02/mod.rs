@@ -1,5 +1,3 @@
-use std::collections::HashMap;
-
 use crate::hello;
 
 pub fn execute_base() {
